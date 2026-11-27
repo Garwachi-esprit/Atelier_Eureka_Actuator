@@ -1,0 +1,16 @@
+﻿15:54:23.914  [LB] route=MEETING  GET /api/meetings/hello -> http://localhost:8093/api/meetings/hello
+15:54:24.254  [LB] route=MEETING  GET /api/meetings/hello -> http://localhost:8083/api/meetings/hello
+15:54:24.288  [LB] route=MEETING  GET /api/meetings/hello -> http://localhost:8093/api/meetings/hello
+15:54:24.317  [LB] route=MEETING  GET /api/meetings/hello -> http://localhost:8083/api/meetings/hello
+15:54:24.345  [LB] route=MEETING  GET /api/meetings/hello -> http://localhost:8093/api/meetings/hello
+15:54:24.374  [LB] route=MEETING  GET /api/meetings/hello -> http://localhost:8083/api/meetings/hello
+15:54:24.402  [LB] route=MEETING  GET /api/meetings/hello -> http://localhost:8093/api/meetings/hello
+15:54:24.431  [LB] route=MEETING  GET /api/meetings/hello -> http://localhost:8083/api/meetings/hello
+15:54:24.502  [LB] route=NOTIFICATION  GET /api/notifications/hello -> http://localhost:8095/api/notifications/hello
+15:54:24.531  [LB] route=NOTIFICATION  GET /api/notifications/hello -> http://localhost:8096/api/notifications/hello
+15:54:24.557  [LB] route=NOTIFICATION  GET /api/notifications/hello -> http://localhost:8095/api/notifications/hello
+15:54:24.581  [LB] route=NOTIFICATION  GET /api/notifications/hello -> http://localhost:8096/api/notifications/hello
+15:54:24.606  [LB] route=NOTIFICATION  GET /api/notifications/hello -> http://localhost:8095/api/notifications/hello
+15:54:24.629  [LB] route=NOTIFICATION  GET /api/notifications/hello -> http://localhost:8096/api/notifications/hello
+15:54:24.653  [LB] route=NOTIFICATION  GET /api/notifications/hello -> http://localhost:8095/api/notifications/hello
+15:54:24.678  [LB] route=NOTIFICATION  GET /api/notifications/hello -> http://localhost:8096/api/notifications/hello

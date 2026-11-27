@@ -18,6 +18,7 @@ EUREKA_SERVER = os.getenv("EUREKA_SERVER", "http://localhost:8761/eureka")
 # Set EUREKA_ENABLED=false to run without a Eureka server (the tests do not start the lifespan anyway)
 EUREKA_ENABLED = os.getenv("EUREKA_ENABLED", "true").lower() == "true"
 BASE_URL = f"http://{HOST}:{PORT}"
+GATEWAY_URL = os.getenv("GATEWAY_URL", "http://localhost:8888")
 
 
 @asynccontextmanager
@@ -48,7 +49,10 @@ app = FastAPI(
         "Only the hello endpoint is implemented; the notification logic is to be developed by students."
     ),
     contact={"name": "Badia Abouhdid"},
-    servers=[{"url": f"http://localhost:{PORT}", "description": "Local"}],
+    servers=[
+        {"url": f"{GATEWAY_URL}/notification", "description": "Via the API Gateway"},
+        {"url": f"http://localhost:{PORT}", "description": "Direct (this instance)"},
+    ],
     # Same URLs as the other microservices of the project
     docs_url="/swagger-ui",       # Swagger UI
     openapi_url="/v3/api-docs",   # OpenAPI JSON

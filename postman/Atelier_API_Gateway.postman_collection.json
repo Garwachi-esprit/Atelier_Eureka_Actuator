@@ -1,0 +1,433 @@
+{
+  "info": {
+    "_postman_id": "f88a780c-8e9c-4ff4-b042-4995ce5c40aa",
+    "name": "Atelier API Gateway",
+    "description": "Atelier 6 - toutes les requetes passent par la Gateway ({{gateway}} = http://localhost:8888), qui route vers le bon microservice via Eureka (lb://).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "gateway",
+      "value": "http://localhost:8888"
+    }
+  ],
+  "item": [
+    {
+      "name": "Candidat",
+      "item": [
+        {
+          "name": "Creer un candidat",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Candidat cree avec un id', () => pm.expect(pm.response.json().id).to.be.a('number'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/candidat/mic1/candidates",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "candidat",
+                "mic1",
+                "candidates"
+              ]
+            },
+            "description": "POST via la Gateway -> lb://candidat (algorithme Random).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Mohamed Aziz\",\n  \"lastname\": \"Garwachi\",\n  \"email\": \"{{$randomEmail}}\",\n  \"address\": {\n    \"street\": \"Avenue Habib Bourguiba\",\n    \"houseNumber\": \"12\",\n    \"zipCode\": \"1001\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Lister les candidats",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Liste JSON', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/candidat/mic1/candidates",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "candidat",
+                "mic1",
+                "candidates"
+              ]
+            },
+            "description": "Chaque instance de Candidat a sa propre base H2 : la liste depend de l'instance choisie."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Job",
+      "item": [
+        {
+          "name": "Lister les offres",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Au moins une offre', () => pm.expect(pm.response.json().length).to.be.above(0));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/jobs/api/jobs",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "jobs",
+                "api",
+                "jobs"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Recuperer l'offre 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Offre id 1', () => pm.expect(pm.response.json().id).to.eql(1));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/jobs/api/jobs/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "jobs",
+                "api",
+                "jobs",
+                "1"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Lister les categories",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/jobs/api/categories",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "jobs",
+                "api",
+                "categories"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Candidature",
+      "item": [
+        {
+          "name": "Hello",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Message du microservice 3', () => pm.expect(pm.response.text()).to.include('microservice 3'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/candidature/mic3/candidature/hello",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "candidature",
+                "mic3",
+                "candidature",
+                "hello"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Meeting",
+      "item": [
+        {
+          "name": "Hello",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Message meeting', () => pm.expect(pm.response.json().message).to.include('meeting'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/meeting/api/meetings/hello",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "meeting",
+                "api",
+                "meetings",
+                "hello"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('UP', () => pm.expect(pm.response.json().status).to.eql('UP'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/meeting/health",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "meeting",
+                "health"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notification",
+      "item": [
+        {
+          "name": "Hello",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Message notification', () => pm.expect(pm.response.json().message).to.include('notification'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/notification/api/notifications/hello",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "notification",
+                "api",
+                "notifications",
+                "hello"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('UP', () => pm.expect(pm.response.json().status).to.eql('UP'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/notification/health",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "notification",
+                "health"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gateway",
+      "item": [
+        {
+          "name": "Routes actives (actuator)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('5 routes lb://', () => { const r = pm.response.json(); pm.expect(r.length).to.eql(5); r.forEach(x => pm.expect(x.uri).to.match(/^lb:/)); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/actuator/gateway/routes",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "actuator",
+                "gateway",
+                "routes"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Doc OpenAPI de Candidat via la Gateway",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Titre', () => pm.expect(pm.response.json().info.title).to.include('Candidat'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/candidat/v3/api-docs",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "candidat",
+                "v3",
+                "api-docs"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    }
+  ]
+}

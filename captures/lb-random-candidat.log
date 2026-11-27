@@ -1,0 +1,12 @@
+﻿15:54:24.759  [LB] route=CANDIDAT  GET /mic1/candidates -> http://192.168.43.1:8091/mic1/candidates
+15:54:25.217  [LB] route=CANDIDAT  GET /mic1/candidates -> http://192.168.43.1:8081/mic1/candidates
+15:54:25.667  [LB] route=CANDIDAT  GET /mic1/candidates -> http://192.168.43.1:8081/mic1/candidates
+15:54:25.698  [LB] route=CANDIDAT  GET /mic1/candidates -> http://192.168.43.1:8091/mic1/candidates
+15:54:25.729  [LB] route=CANDIDAT  GET /mic1/candidates -> http://192.168.43.1:8081/mic1/candidates
+15:54:25.759  [LB] route=CANDIDAT  GET /mic1/candidates -> http://192.168.43.1:8081/mic1/candidates
+15:54:25.792  [LB] route=CANDIDAT  GET /mic1/candidates -> http://192.168.43.1:8081/mic1/candidates
+15:54:25.822  [LB] route=CANDIDAT  GET /mic1/candidates -> http://192.168.43.1:8091/mic1/candidates
+15:54:25.852  [LB] route=CANDIDAT  GET /mic1/candidates -> http://192.168.43.1:8081/mic1/candidates
+15:54:25.882  [LB] route=CANDIDAT  GET /mic1/candidates -> http://192.168.43.1:8081/mic1/candidates
+15:54:25.911  [LB] route=CANDIDAT  GET /mic1/candidates -> http://192.168.43.1:8091/mic1/candidates
+15:54:25.941  [LB] route=CANDIDAT  GET /mic1/candidates -> http://192.168.43.1:8081/mic1/candidates

@@ -14,7 +14,8 @@ import java.util.List;
 public class OpenApiConfig {
 
     @Bean
-    public OpenAPI candidatOpenApi(@Value("${server.port:8081}") String port) {
+    public OpenAPI candidatOpenApi(@Value("${server.port:8081}") String port,
+            @Value("${gateway.url:http://localhost:8888}") String gatewayUrl) {
         return new OpenAPI()
                 .info(new Info()
                         .title("Candidat Microservice API")
@@ -22,6 +23,8 @@ public class OpenApiConfig {
                         .description("REST API to manage candidates and their addresses " +
                                 "(one-to-one relationship: each candidate has at most one address).")
                         .contact(new Contact().name("Badia Abouhdid")))
-                .servers(List.of(new Server().url("http://localhost:" + port).description("Local")));
+                .servers(List.of(
+                        new Server().url(gatewayUrl + "/candidat").description("Via the API Gateway"),
+                        new Server().url("http://localhost:" + port).description("Direct (this instance)")));
     }
 }

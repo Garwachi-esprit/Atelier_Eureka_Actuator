@@ -15,7 +15,10 @@ module.exports = {
       'Only the hello endpoint is implemented; the meeting logic is to be developed by students.',
     contact: { name: 'Badia Abouhdid' },
   },
-  servers: [{ url: `http://localhost:${PORT}`, description: 'Local' }],
+  servers: [
+    { url: `${process.env.GATEWAY_URL || 'http://localhost:8888'}/meeting`, description: 'Via the API Gateway' },
+    { url: `http://localhost:${PORT}`, description: 'Direct (this instance)' },
+  ],
   tags: [{ name: 'Meetings', description: 'Meeting endpoints' }],
   paths: {
     '/api/meetings/hello': {

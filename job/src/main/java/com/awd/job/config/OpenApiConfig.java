@@ -14,7 +14,8 @@ import java.util.List;
 public class OpenApiConfig {
 
     @Bean
-    public OpenAPI jobOpenApi(@Value("${server.port:8082}") String port) {
+    public OpenAPI jobOpenApi(@Value("${server.port:8082}") String port,
+            @Value("${gateway.url:http://localhost:8888}") String gatewayUrl) {
         return new OpenAPI()
                 .info(new Info()
                         .title("Job Microservice API")
@@ -22,6 +23,8 @@ public class OpenApiConfig {
                         .description("REST API to manage jobs and their categories " +
                                 "(one category has many jobs, each job belongs to exactly one category).")
                         .contact(new Contact().name("Badia Abouhdid")))
-                .servers(List.of(new Server().url("http://localhost:" + port).description("Local")));
+                .servers(List.of(
+                        new Server().url(gatewayUrl + "/jobs").description("Via the API Gateway"),
+                        new Server().url("http://localhost:" + port).description("Direct (this instance)")));
     }
 }
