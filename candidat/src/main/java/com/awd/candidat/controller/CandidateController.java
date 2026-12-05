@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -29,12 +30,16 @@ public class CandidateController {
         this.candidateService = candidateService;
     }
 
+    @PreAuthorize("hasAnyRole(\'user\',\'admin\')")
+
     @GetMapping
     @Operation(summary = "List all candidates")
     @ApiResponse(responseCode = "200", description = "List of candidates")
     public List<CandidateResponse> findAll() {
         return candidateService.findAll();
     }
+
+    @PreAuthorize("hasAnyRole(\'user\',\'admin\')")
 
     @GetMapping("/{id}")
     @Operation(summary = "Get a candidate by id")
@@ -44,6 +49,8 @@ public class CandidateController {
     public CandidateResponse findById(@Parameter(description = "Candidate id", example = "1") @PathVariable Long id) {
         return candidateService.findById(id);
     }
+
+    @PreAuthorize("hasRole(\'admin\')")
 
     @PostMapping
     @Operation(summary = "Create a candidate", description = "The address is optional and is created together with the candidate.")
@@ -58,6 +65,8 @@ public class CandidateController {
                 .path("/{id}").buildAndExpand(created.id()).toUri();
         return ResponseEntity.created(location).body(created);
     }
+
+    @PreAuthorize("hasRole(\'admin\')")
 
     @PutMapping("/{id}")
     @Operation(summary = "Update a candidate",
@@ -74,6 +83,8 @@ public class CandidateController {
         return candidateService.update(id, request);
     }
 
+    @PreAuthorize("hasRole(\'admin\')")
+
     @DeleteMapping("/{id}")
     @Operation(summary = "Delete a candidate", description = "Also deletes the candidate's address.")
     @ApiResponse(responseCode = "204", description = "Candidate deleted")
@@ -83,6 +94,8 @@ public class CandidateController {
         candidateService.delete(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PreAuthorize("hasRole(\'admin\')")
 
     @PutMapping("/{id}/address/{addressId}")
     @Operation(summary = "Assign an existing address to a candidate")
@@ -95,6 +108,8 @@ public class CandidateController {
                                            @Parameter(description = "Address id", example = "1") @PathVariable Long addressId) {
         return candidateService.assignAddress(id, addressId);
     }
+
+    @PreAuthorize("hasRole(\'admin\')")
 
     @DeleteMapping("/{id}/address")
     @Operation(summary = "Unlink the candidate's address", description = "The address itself is kept.")
