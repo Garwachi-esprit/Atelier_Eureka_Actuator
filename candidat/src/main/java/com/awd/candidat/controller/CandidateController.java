@@ -30,7 +30,6 @@ public class CandidateController {
         this.candidateService = candidateService;
     }
 
-    @PreAuthorize("hasAnyRole(\'user\',\'admin\')")
 
     @PreAuthorize("hasAnyRole('user','admin')")
     @GetMapping
@@ -40,7 +39,6 @@ public class CandidateController {
         return candidateService.findAll();
     }
 
-    @PreAuthorize("hasAnyRole(\'user\',\'admin\')")
 
     @PreAuthorize("hasAnyRole('user','admin')")
     @GetMapping("/{id}")
@@ -52,7 +50,6 @@ public class CandidateController {
         return candidateService.findById(id);
     }
 
-    @PreAuthorize("hasRole(\'admin\')")
 
     @PreAuthorize("hasRole('admin')")
     @PostMapping
@@ -69,7 +66,6 @@ public class CandidateController {
         return ResponseEntity.created(location).body(created);
     }
 
-    @PreAuthorize("hasRole(\'admin\')")
 
     @PreAuthorize("hasRole('admin')")
     @PutMapping("/{id}")
@@ -87,7 +83,6 @@ public class CandidateController {
         return candidateService.update(id, request);
     }
 
-    @PreAuthorize("hasRole(\'admin\')")
 
     @PreAuthorize("hasRole('admin')")
     @DeleteMapping("/{id}")
@@ -100,7 +95,6 @@ public class CandidateController {
         return ResponseEntity.noContent().build();
     }
 
-    @PreAuthorize("hasRole(\'admin\')")
 
     @PreAuthorize("hasRole('admin')")
     @PutMapping("/{id}/address/{addressId}")
@@ -115,7 +109,6 @@ public class CandidateController {
         return candidateService.assignAddress(id, addressId);
     }
 
-    @PreAuthorize("hasRole(\'admin\')")
 
     @PreAuthorize("hasRole('admin')")
     @DeleteMapping("/{id}/address")
