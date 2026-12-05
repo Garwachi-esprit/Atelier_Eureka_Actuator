@@ -32,6 +32,7 @@ public class CandidateController {
 
     @PreAuthorize("hasAnyRole(\'user\',\'admin\')")
 
+    @PreAuthorize("hasAnyRole('user','admin')")
     @GetMapping
     @Operation(summary = "List all candidates")
     @ApiResponse(responseCode = "200", description = "List of candidates")
@@ -41,6 +42,7 @@ public class CandidateController {
 
     @PreAuthorize("hasAnyRole(\'user\',\'admin\')")
 
+    @PreAuthorize("hasAnyRole('user','admin')")
     @GetMapping("/{id}")
     @Operation(summary = "Get a candidate by id")
     @ApiResponse(responseCode = "200", description = "Candidate found")
@@ -52,6 +54,7 @@ public class CandidateController {
 
     @PreAuthorize("hasRole(\'admin\')")
 
+    @PreAuthorize("hasRole('admin')")
     @PostMapping
     @Operation(summary = "Create a candidate", description = "The address is optional and is created together with the candidate.")
     @ApiResponse(responseCode = "201", description = "Candidate created")
@@ -68,6 +71,7 @@ public class CandidateController {
 
     @PreAuthorize("hasRole(\'admin\')")
 
+    @PreAuthorize("hasRole('admin')")
     @PutMapping("/{id}")
     @Operation(summary = "Update a candidate",
             description = "Updates the candidate's fields. If an address is given, it updates the current address or creates one.")
@@ -85,6 +89,7 @@ public class CandidateController {
 
     @PreAuthorize("hasRole(\'admin\')")
 
+    @PreAuthorize("hasRole('admin')")
     @DeleteMapping("/{id}")
     @Operation(summary = "Delete a candidate", description = "Also deletes the candidate's address.")
     @ApiResponse(responseCode = "204", description = "Candidate deleted")
@@ -97,6 +102,7 @@ public class CandidateController {
 
     @PreAuthorize("hasRole(\'admin\')")
 
+    @PreAuthorize("hasRole('admin')")
     @PutMapping("/{id}/address/{addressId}")
     @Operation(summary = "Assign an existing address to a candidate")
     @ApiResponse(responseCode = "200", description = "Address assigned")
@@ -111,6 +117,7 @@ public class CandidateController {
 
     @PreAuthorize("hasRole(\'admin\')")
 
+    @PreAuthorize("hasRole('admin')")
     @DeleteMapping("/{id}/address")
     @Operation(summary = "Unlink the candidate's address", description = "The address itself is kept.")
     @ApiResponse(responseCode = "200", description = "Address unlinked")
